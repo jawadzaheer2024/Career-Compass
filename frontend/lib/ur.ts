@@ -563,4 +563,5 @@ export const UR: Record<string, string> = {
   "Matched to your education goals, destinations and funding needs. These are well-established programmes, so open the official site to check what is open now.": "آپ کے تعلیمی اہداف، منازل اور فنڈنگ کی ضرورت کے مطابق۔ یہ معروف پروگرام ہیں، اس لیے اب کیا کھلا ہے یہ دیکھنے کے لیے سرکاری سائٹ کھولیں۔",
   "Hungary": "ہنگری", "South Korea": "جنوبی کوریا", "Switzerland": "سوئٹزرلینڈ", "Europe": "یورپ", "Any": "کوئی بھی", "Home country": "اپنا ملک",
   "Bachelor's": "بیچلرز", "Master's": "ماسٹرز",
+  "Theme": "تھیم",
 };
