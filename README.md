@@ -6,7 +6,7 @@
 
 Answer a short assessment and get **3 ranked career paths**, a **step-by-step roadmap** for each, **scholarship matches**, live **job openings**, and a **chat with your counsellor**, in **English** and **اردو**.
 
-[![Live demo](https://img.shields.io/badge/🌐_Live_demo-Visit_site-7d2ae8?style=for-the-badge)](https://career-compass-theta-ruddy.vercel.app/)
+[![Live demo](https://img.shields.io/badge/🌐_Live_demo-Visit_site-7d2ae8?style=for-the-badge)](https://career-compass-ai-counsellor.vercel.app/)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61DAFB)
