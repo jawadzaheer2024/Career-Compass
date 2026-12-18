@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Career Compass design tokens: ivory paper, navy ink, one gold accent. */
+:root {
+  --background: #ffffff;
+  --foreground: #0e1318;
+  --card: #ffffff;
+  --card-foreground: #0e1318;
+  --muted: #f4f0ff;
+  --muted-foreground: #5b6275;
+  --border: #e8e3f6;
+  --input: #d5cdee;
+  --primary: #7d2ae8;          /* Canva-style purple */
+  --primary-foreground: #ffffff;
+  --accent: #6a1fd0;
+  --accent-soft: #efe6ff;
+  --gold: #00b8c4;             /* teal highlight (token name kept) */
+  --success: #0f8a5f;
+  --warning: #b8620a;
+  --destructive: #d42b2b;
+  --ring: #7d2ae8;
+  --navy: #4b1db8;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: #0f0a1f;
+  --foreground: #f3f0ff;
+  --card: #181230;
+  --card-foreground: #f3f0ff;
+  --muted: #1f1740;
+  --muted-foreground: #aaa3c7;
+  --border: #2d2556;
+  --input: #3a3068;
+  --primary: #a56bff;
+  --primary-foreground: #0f0a1f;
+  --accent: #c2a0ff;
+  --accent-soft: #2a1d57;
+  --gold: #2dd4de;
+  --success: #3ec9a0;
+  --warning: #f0b45a;
+  --destructive: #f28b8b;
+  --ring: #a56bff;
+  --navy: #2a1470;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: 800; }
+  h4 { font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* Urdu: Naskh script, RTL, slightly looser leading, no letter-spacing */
+  html[lang="ur"] body, html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] button, html[lang="ur"] input, html[lang="ur"] select, html[lang="ur"] textarea { font-family: var(--font-naskh), var(--font-sans); letter-spacing: 0; }
+  html[lang="ur"] body { line-height: 1.85; }
+  html[lang="ur"] h1, html[lang="ur"] h2 { line-height: 1.45; }
+  html[lang="ur"] .tracking-wider, html[lang="ur"] .tracking-widest, html[lang="ur"] .uppercase { letter-spacing: 0; text-transform: none; }
+}
+
+@keyframes tassel-swing { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
+@keyframes cap-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+.cap-tassel { transform-box: view-box; transform-origin: 32.5px 17.8px; animation: tassel-swing 1.8s ease-in-out infinite; }
+.cap-bob { animation: cap-bob 3.6s ease-in-out infinite; }
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+    .bg-brand { background: var(--primary); color: var(--primary-foreground); }
+  .text-gradient { background: linear-gradient(90deg, #7d2ae8, #00b8c4); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
+  .shadow-soft { box-shadow: 0 2px 4px rgb(60 20 120 / 0.04), 0 8px 24px -10px rgb(100 40 200 / 0.18); }
+  .shadow-glow { box-shadow: 0 6px 18px -6px rgb(125 42 232 / 0.55); }
+  .rule-gold { height: 6px; width: 2rem; border-radius: 999px; background: linear-gradient(90deg, #7d2ae8, #00b8c4); }
+  .bg-navy { background-image: linear-gradient(135deg, #7d2ae8 0%, #4b1db8 55%, #00a3b4 130%); }
+  .paper { background-image: radial-gradient(600px circle at 12% 10%, rgb(125 42 232 / 0.16), transparent 60%), radial-gradient(520px circle at 88% 20%, rgb(0 196 204 / 0.18), transparent 60%), radial-gradient(520px circle at 60% 95%, rgb(255 110 180 / 0.14), transparent 60%); }
+}
+
+@media print {
+  .no-print, header, footer, nav, [role=tablist] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  * { box-shadow: none !important; }
+  article, section, table, .avoid-break { break-inside: avoid; }
+  main { padding: 0 !important; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
